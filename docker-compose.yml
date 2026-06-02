@@ -1,0 +1,8 @@
+version: '3.8'
+
+services:
+  fastapi-app:
+    build: .
+    ports:
+      - "80:80"          # 왼쪽(외부 EC2 포트 80) : 오른쪽(내부 컨테이너 포트 80)
+    restart: always      # 컨테이너가 죽거나 EC2가 재부팅되어도 항상 다시 살아나게 함
